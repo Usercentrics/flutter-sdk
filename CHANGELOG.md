@@ -1,5 +1,5 @@
 [Release Notes](https://docs.usercentrics.com/cmp_in_app_sdk/latest/about/history/)
-### Unreleased
+### 2.36.0 – Dec 2, 2026
 ## Features
 * **[Android/iOS]** Added the experimental `GeneralStyleSettings.landscapeLayout` (`LandscapeLayoutSettings(enabled: true)`) to opt in to the two-panel landscape layout of the first and second layer, intended for landscape-only experiences such as games. Off by default; the standard layout is used on portrait and small screens
 
