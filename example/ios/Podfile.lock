@@ -88,12 +88,12 @@ PODS:
   - nanopb/decode (3.30910.0)
   - nanopb/encode (3.30910.0)
   - PromisesObjC (2.4.1)
-  - Usercentrics (2.35.0)
-  - usercentrics_sdk (2.35.0):
+  - Usercentrics (2.36.0)
+  - usercentrics_sdk (2.36.0):
     - Flutter
-    - UsercentricsUI (= 2.35.0)
-  - UsercentricsUI (2.35.0):
-    - Usercentrics (= 2.35.0)
+    - UsercentricsUI (= 2.36.0)
+  - UsercentricsUI (2.36.0):
+    - Usercentrics (= 2.36.0)
   - webview_flutter_wkwebview (0.0.1):
     - Flutter
     - FlutterMacOS
@@ -137,9 +137,9 @@ SPEC CHECKSUMS:
   GoogleUtilities: 766ace00c6b10d8148408f329d10c4f051931850
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
-  Usercentrics: 95f505f8403d9d296af6024d3175fd28c9000d0a
-  usercentrics_sdk: e351acbb6f804fc0bba65862c04495426af97da5
-  UsercentricsUI: 9b10855f2f7d6f70605d6ca6b0d0cc38790563f7
+  Usercentrics: 6ea4839180ac66f4e4faf8501a7f3b3b87fc22e1
+  usercentrics_sdk: 05f81c3ea38550f2804d6faa2eb4ed4b8ba5edf5
+  UsercentricsUI: c8d4808bdb8916d5a20e207b6f1a19db775433ca
   webview_flutter_wkwebview: 1821ceac936eba6f7984d89a9f3bcb4dea99ebb2
 
 PODFILE CHECKSUM: 0a56c8052f4497fcaf0bc6ef99feeba9366ddbfd
