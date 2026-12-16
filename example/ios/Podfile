@@ -29,9 +29,8 @@ target 'Runner' do
 
     flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 
-    # Uncomment to use a local UsercentricsUI build (requires mobile-sdk repo checked out
-    # at ../../../mobile-sdk/platforms/ios/UsercentricsUI relative to this file).
-    # pod 'UsercentricsUI', :path => '../../../mobile-sdk/platforms/ios/UsercentricsUI'
+    # The Usercentrics iOS SDK is not a pod: it comes from Swift Package Manager, through
+    # ios/usercentrics_sdk/Package.swift.
 
     # Firebase Analytics — required for consent mediation testing.
     pod 'FirebaseAnalytics'

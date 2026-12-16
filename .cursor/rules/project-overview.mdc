@@ -27,7 +27,7 @@ This is a **Flutter plugin** (`usercentrics_sdk`) providing a Consent Management
 - All platform communication goes through Flutter MethodChannel
 - Each SDK method has a dedicated Bridge class on all 3 platforms (Dart, Kotlin, Swift)
 - Each data type has a dedicated Serializer class on all 3 platforms
-- Version must stay in sync across: `pubspec.yaml`, `android/build.gradle`, `ios/usercentrics_sdk.podspec`, `CHANGELOG.md`
+- Version must stay in sync across: `pubspec.yaml`, `android/build.gradle`, `ios/usercentrics_sdk.podspec`, `ios/usercentrics_sdk/Package.swift`, `CHANGELOG.md`
 
 ## Tech Stack
 
@@ -35,5 +35,5 @@ This is a **Flutter plugin** (`usercentrics_sdk`) providing a Consent Management
 |-------|----------|-------------|
 | Dart | Dart (SDK >=2.17.1 <4.0.0) | pub |
 | Android | Kotlin 1.9.24 | Gradle 8.7 |
-| iOS | Swift 5.3 | CocoaPods |
+| iOS | Swift 5.3 | Swift Package Manager (CocoaPods is not supported) |
 | CI | GitHub Actions | Flutter 3.22.3 |

@@ -33,9 +33,9 @@ The Usercentrics Apps SDK is a native Consent Management Platform solution for m
 ## Requirements
 
 * Dart 2.17.1 or higher
-* Flutter 1.20.0 or higher
+* Flutter 1.20.0 or higher (3.27.0 or higher for iOS, see [iOS: Swift Package Manager is required](#ios-swift-package-manager-is-required))
 * Android 4.1 (API 16) or higher with Kotlin 1.5 or higher
-* iOS 11 or higher
+* iOS 11 or higher, with [Swift Package Manager](#ios-swift-package-manager-is-required) (Xcode 15 or higher)
 
 To meet the requirements:
 
@@ -125,6 +125,34 @@ platform :ios, '11.0'
 
 </p>
 </details>
+
+## iOS: Swift Package Manager is required
+
+From version 2.37.0 the native Usercentrics iOS SDK reaches your app **only through Swift Package Manager**. **CocoaPods is not supported any more**: [CocoaPods trunk is read-only since December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/), so the native iOS SDK 2.37.0 and newer are not published there.
+
+To build your iOS app:
+
+1. Use Flutter 3.27.0 or higher and Xcode 15 or higher.
+2. Make sure Swift Package Manager is enabled in Flutter. It is enabled by default from Flutter 3.44. With an older Flutter, run this once:
+
+   ```
+   flutter config --enable-swift-package-manager
+   ```
+
+3. Run `flutter pub get` and build or run your app as usual. The first time, Flutter adds the Swift Package Manager integration to your Xcode project by itself. If it cannot, it stops and prints what to do, see [Flutter's guide for app developers](https://docs.flutter.dev/packages-and-plugins/swift-package-manager/for-app-developers).
+
+You do not have to remove CocoaPods from your app: other plugins and pods that still use it keep working next to Swift Package Manager.
+
+If Swift Package Manager is turned off, the iOS build fails at `pod install`, because the `UsercentricsUI` pod of the plugin's version does not exist. With version 2.37.0 the error reads:
+
+```
+[!] CocoaPods could not find compatible versions for pod "UsercentricsUI":
+  In Podfile:
+    usercentrics_sdk (from `.symlinks/plugins/usercentrics_sdk/ios`) was resolved to 2.37.0, which depends on
+      UsercentricsUI (= 2.37.0)
+```
+
+Enable Swift Package Manager as described above to fix it.
 
 ## Get started!
 

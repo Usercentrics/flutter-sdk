@@ -1,5 +1,10 @@
 # Testing MSDK-3529: iOS SPM support
 
+> **Historical record.** This report was written while the plugin supported both
+> CocoaPods and Swift Package Manager. From 2.37.0 only Swift Package Manager is
+> supported (CocoaPods trunk is read-only), so the CocoaPods results below are kept
+> as history only. See the README for how iOS apps integrate the plugin now.
+
 The `usercentrics_sdk` plugin supports both CocoaPods and Swift Package Manager
 (SPM) on iOS. Dual support lives in the plugin itself
 (`ios/usercentrics_sdk.podspec` and `ios/usercentrics_sdk/Package.swift`) —
