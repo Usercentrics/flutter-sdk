@@ -4,10 +4,11 @@ homepage: https://usercentrics.com
 documentation: https://docs.usercentrics.com/cmp_in_app_sdk/
 repository: https://github.com/Usercentrics/flutter-sdk/
 
-# Update version process:
+# Update version process (see RELEASE.md):
 #  [X] pubspec.yaml
 #  [X] android/build.gradle
-#  [X] ios/usercentrics_sdk.podspec + pod install/update
+#  [X] ios/usercentrics_sdk.podspec
+#  [X] ios/usercentrics_sdk/Package.swift (both exact pins)
 #  [X] CHANGELOG.md
 version: 2.36.0
 
