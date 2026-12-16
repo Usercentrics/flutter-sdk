@@ -6,7 +6,7 @@
 # it, `pod install` fails on the missing UsercentricsUI pod. Keep s.version in sync with Package.swift.
 Pod::Spec.new do |s|
   s.name             = 'usercentrics_sdk'
-  s.version = '2.36.0'
+  s.version = '2.37.0'
   s.summary          = 'Usercentrics Flutter SDK.'
   s.description      = <<-DESC
   Usercentrics Flutter SDK.
