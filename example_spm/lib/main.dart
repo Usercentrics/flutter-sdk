@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:usercentrics_sdk/usercentrics_sdk.dart';
 
@@ -42,6 +44,16 @@ class HomePage extends StatefulWidget {
 class HomePageState extends State<HomePage> {
   _SdkStatus _sdkStatus = _SdkStatus.idle;
   String? _statusMessage;
+  StreamSubscription<List<UsercentricsServiceConsent>>?
+      _consentUpdatedSubscription;
+  int _consentUpdatedCount = 0;
+  String? _lastConsentUpdate;
+
+  @override
+  void dispose() {
+    _consentUpdatedSubscription?.cancel();
+    super.dispose();
+  }
 
   void _initializeUsercentrics() async {
     setState(() {
@@ -54,6 +66,11 @@ class HomePageState extends State<HomePage> {
         settingsId: _kSettingsId,
         loggerLevel: UsercentricsLoggerLevel.debug,
       );
+
+      // Fires every time the SDK saves consent: after a banner answer and after saveDecisions().
+      await _consentUpdatedSubscription?.cancel();
+      _consentUpdatedSubscription =
+          Usercentrics.onConsentUpdated.listen(_handleConsentUpdated);
 
       final status = await Usercentrics.status;
 
@@ -109,6 +126,37 @@ class HomePageState extends State<HomePage> {
       _handleUserResponse(response);
     } catch (error) {
       // Handle error
+    }
+  }
+
+  void _handleConsentUpdated(List<UsercentricsServiceConsent> consents) {
+    final accepted = consents.where((consent) => consent.status).length;
+    final time = DateTime.now().toIso8601String().substring(11, 19);
+    setState(() {
+      _consentUpdatedCount++;
+      _lastConsentUpdate = '#$_consentUpdatedCount at $time: '
+          '${consents.length} consents, $accepted accepted';
+    });
+  }
+
+  // Saves a decision for every non-essential service from code, without the banner: accepts all
+  // of them, or denies all of them when they are all accepted already.
+  void _saveDecisions() async {
+    try {
+      final consents = await Usercentrics.consents;
+      final services = consents.where((consent) => !consent.isEssential);
+      final accept = services.any((consent) => !consent.status);
+      await Usercentrics.saveDecisions(
+        decisions: services
+            .map((consent) =>
+                UserDecision(serviceId: consent.templateId, consent: accept))
+            .toList(),
+        consentType: UsercentricsConsentType.explicit,
+      );
+    } catch (error) {
+      setState(() {
+        _statusMessage = error.toString();
+      });
     }
   }
 
@@ -171,6 +219,28 @@ class HomePageState extends State<HomePage> {
                 ),
               ),
             ),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Last onConsentUpdated event',
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      _lastConsentUpdate ?? 'No events yet',
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: isSdkReady ? () => _showFirstLayer() : null,
@@ -179,6 +249,10 @@ class HomePageState extends State<HomePage> {
             ElevatedButton(
               onPressed: isSdkReady ? () => _showSecondLayer() : null,
               child: const Text("Show Second Layer"),
+            ),
+            ElevatedButton(
+              onPressed: isSdkReady ? _saveDecisions : null,
+              child: const Text("Save Decisions (toggle all)"),
             ),
             ElevatedButton(
               onPressed: isSdkReady

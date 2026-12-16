@@ -263,6 +263,21 @@ class Usercentrics {
   static Stream<GppSectionChangePayload> get onGppSectionChange =>
       _delegate.onGppSectionChange;
 
+  /// Stream of consent updates. It fires every time the SDK saves the user's
+  /// consent: after the user answers the banner, and after [acceptAll],
+  /// [denyAll], [saveDecisions], [saveOptOutForCCPA] and their TCF variants.
+  /// Each event carries the updated consents, in the same shape as [consents].
+  ///
+  /// The SDK is subscribed only while the stream has a listener. If consent was
+  /// saved before anything had ever listened, the first listener receives the
+  /// latest of those updates right away.
+  ///
+  /// Each access to this getter opens its own platform subscription, and a newer
+  /// one replaces the older one. If several parts of your app need the events,
+  /// keep the returned stream and add the listeners to it.
+  static Stream<List<UsercentricsServiceConsent>> get onConsentUpdated =>
+      _delegate.onConsentUpdated;
+
   /// Get the DPS metadata for a given template ID.
   /// Returns null if the templateId is not found, an empty map if metadata is absent/empty,
   /// and a parsed map for valid JSON metadata.

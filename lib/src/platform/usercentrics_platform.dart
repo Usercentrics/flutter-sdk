@@ -119,6 +119,12 @@ abstract class UsercentricsPlatform {
 
   Stream<GppSectionChangePayload> get onGppSectionChange;
 
+  /// Fires every time the SDK saves the user's consent: after the user answers
+  /// the banner, and after [acceptAll], [denyAll], [saveDecisions],
+  /// [saveOptOutForCCPA] and their TCF variants. The event carries the updated
+  /// consents, in the same shape as [consents].
+  Stream<List<UsercentricsServiceConsent>> get onConsentUpdated;
+
   Future<Map<String, dynamic>?> getDpsMetadata({
     required String templateId,
   });

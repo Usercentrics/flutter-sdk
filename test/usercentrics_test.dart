@@ -160,6 +160,32 @@ void main() {
     expect(result, expectedConsents);
   });
 
+  test('onConsentUpdated', () async {
+    const firstUpdate = <UsercentricsServiceConsent>[
+      UsercentricsServiceConsent(
+        templateId: "ABC",
+        status: true,
+        dataProcessor: "Facebook SDK",
+        version: "1.0.1",
+        type: UsercentricsConsentType.explicit,
+        isEssential: false,
+        history: [],
+        category: "marketing",
+        isExempt: false,
+      ),
+    ];
+    const secondUpdate = <UsercentricsServiceConsent>[];
+    final delegate = FakeUsercentricsPlatform(
+      onConsentUpdatedAnswer: Stream.fromIterable([firstUpdate, secondUpdate]),
+    );
+    Usercentrics.delegatePackingProperty = delegate;
+
+    final result = await Usercentrics.onConsentUpdated.toList();
+
+    expect(delegate.onConsentUpdatedCount, 1);
+    expect(result, [firstUpdate, secondUpdate]);
+  });
+
   test('controllerId', () async {
     const expectedControllerId = "ABC";
     final delegate =
