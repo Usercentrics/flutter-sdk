@@ -184,6 +184,10 @@ class FakeUsercentrics extends UsercentricsPlatform {
       throw UnimplementedError();
 
   @override
+  Stream<List<UsercentricsServiceConsent>> get onConsentUpdated =>
+      throw UnimplementedError();
+
+  @override
   Future<Map<String, dynamic>?> getDpsMetadata({required String templateId}) {
     throw UnimplementedError();
   }

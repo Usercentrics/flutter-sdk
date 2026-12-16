@@ -31,6 +31,8 @@ class UsercentricsPlugin : FlutterPlugin,
     private lateinit var channel: MethodChannel
     private var gppSectionChangeEventChannel: EventChannel? = null
     private var gppSectionChangeSubscription: com.usercentrics.sdk.UsercentricsDisposableEvent<GppSectionChangePayload>? = null
+    private var consentUpdatedEventChannel: EventChannel? = null
+    private val consentUpdatedStreamHandler = ConsentUpdatedStreamHandler()
     private var activityBinding: ActivityPluginBinding? = null
     private var flutterAssets: FlutterAssets? = null
 
@@ -128,6 +130,9 @@ class UsercentricsPlugin : FlutterPlugin,
             }
         })
 
+        consentUpdatedEventChannel = EventChannel(binding.binaryMessenger, "usercentrics/onConsentUpdated")
+        consentUpdatedEventChannel?.setStreamHandler(consentUpdatedStreamHandler)
+
         loginClickedEventChannel = EventChannel(binding.binaryMessenger, "usercentrics/onLoginClicked")
         loginClickedEventChannel?.setStreamHandler(object : EventChannel.StreamHandler {
             override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
@@ -158,6 +163,9 @@ class UsercentricsPlugin : FlutterPlugin,
         gppSectionChangeSubscription = null
         gppSectionChangeEventChannel?.setStreamHandler(null)
         gppSectionChangeEventChannel = null
+        consentUpdatedStreamHandler.dispose()
+        consentUpdatedEventChannel?.setStreamHandler(null)
+        consentUpdatedEventChannel = null
         consentOrPayEventNotifier.loginClickedSink = null
         consentOrPayEventNotifier.subscribeClickedSink = null
         loginClickedEventChannel?.setStreamHandler(null)

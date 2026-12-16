@@ -6,6 +6,7 @@ import Usercentrics
 public class UsercentricsPlugin: NSObject, FlutterPlugin {
 
   private static var gppStreamHandler: GppSectionChangeStreamHandler?
+  private static var consentUpdatedStreamHandler: ConsentUpdatedStreamHandler?
   private static var loginClickedStreamHandler: LoginClickedStreamHandler?
   private static var subscribeClickedStreamHandler: SubscribeClickedStreamHandler?
 
@@ -27,6 +28,11 @@ public class UsercentricsPlugin: NSObject, FlutterPlugin {
     let streamHandler = GppSectionChangeStreamHandler()
     gppEventChannel.setStreamHandler(streamHandler)
     gppStreamHandler = streamHandler
+
+    let consentUpdatedEventChannel = FlutterEventChannel(name: "usercentrics/onConsentUpdated", binaryMessenger: messenger)
+    let consentUpdatedHandler = ConsentUpdatedStreamHandler()
+    consentUpdatedEventChannel.setStreamHandler(consentUpdatedHandler)
+    consentUpdatedStreamHandler = consentUpdatedHandler
 
     let loginClickedEventChannel = FlutterEventChannel(name: "usercentrics/onLoginClicked", binaryMessenger: messenger)
     let loginHandler = LoginClickedStreamHandler(notifier: consentOrPayEventNotifier)

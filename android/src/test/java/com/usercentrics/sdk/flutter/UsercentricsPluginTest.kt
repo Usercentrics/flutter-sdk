@@ -1,11 +1,36 @@
 package com.usercentrics.sdk.flutter
 
 import com.usercentrics.sdk.flutter.api.FakeFlutterResult
+import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class UsercentricsPluginTest {
+
+    @Test
+    fun testTheConsentUpdatedEventChannelIsServedWhileTheEngineIsAttached() {
+        val messenger = mockk<BinaryMessenger>(relaxed = true)
+        val binding = mockk<FlutterPlugin.FlutterPluginBinding>()
+        every { binding.binaryMessenger } returns messenger
+        every { binding.flutterAssets } returns mockk()
+        val plugin = UsercentricsPlugin()
+
+        plugin.onAttachedToEngine(binding)
+
+        verify(exactly = 1) {
+            messenger.setMessageHandler("usercentrics/onConsentUpdated", isNull(inverse = true))
+        }
+        verify(exactly = 0) { messenger.setMessageHandler("usercentrics/onConsentUpdated", null) }
+
+        plugin.onDetachedFromEngine(binding)
+
+        verify(exactly = 1) { messenger.setMessageHandler("usercentrics/onConsentUpdated", null) }
+    }
 
     @Test
     fun testSetAgeSignalIsRegistered() {

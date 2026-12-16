@@ -87,6 +87,10 @@ A dedicated screen for testing the Global Privacy Platform (GPP) API:
 - Set consent values for specific GPP sections (e.g. `usnat`, `usfl`)
 - Monitor real-time `onGppSectionChange` stream events
 
+### Consent Updated Event
+
+After **Initialize SDK**, the home screen listens to the `Usercentrics.onConsentUpdated` stream and shows the last event it received (how many events so far, the time, how many consents the event carried and how many of them are accepted). The stream fires every time the SDK saves consent, so the card changes when you answer the banner (**Show First Layer**, **Show Second Layer**) and when you tap **Save Decisions (toggle all)**, which saves the decisions from code with `saveDecisions` (accepts every non-essential service, or denies them all if they are all accepted already).
+
 ---
 
 ## Running the App with Consent Mediation
