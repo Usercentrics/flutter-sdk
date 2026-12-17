@@ -7,7 +7,7 @@ This app demonstrates how to integrate and test the Usercentrics SDK in a Flutte
 ## Prerequisites
 
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) installed
-- For iOS: Xcode + CocoaPods (`gem install cocoapods`)
+- For iOS: Xcode 15 or higher, and Swift Package Manager enabled in Flutter (`flutter config --enable-swift-package-manager`; it is on by default from Flutter 3.44). The Usercentrics iOS SDK is installed with Swift Package Manager only; CocoaPods (`gem install cocoapods`) is still needed for the Firebase Analytics pod of the consent mediation demo
 - For Android: Android Studio or a connected device/emulator
 
 ---
@@ -29,14 +29,9 @@ flutter pub get
 
 **Step 3 — iOS only: install pods**
 
-> **Note:** The iOS Podfile includes a local path override for `UsercentricsUI` pointing to
-> `../../../mobile-sdk/platforms/ios/UsercentricsUI`. This is used for testing local
-> mobile-sdk changes without a full release. If you do not have the `mobile-sdk` repository
-> checked out at that relative path, remove or comment out that line in `example/ios/Podfile`
-> before running `pod install`:
-> ```ruby
-> # pod 'UsercentricsUI', :path => '../../../mobile-sdk/platforms/ios/UsercentricsUI'
-> ```
+> **Note:** The Usercentrics iOS SDK is not a pod: it comes from Swift Package Manager (the
+> versions are pinned in `ios/usercentrics_sdk/Package.swift`), and Xcode fetches it on the first
+> build. The only pod this app installs is Firebase Analytics, for the consent mediation demo.
 
 ```bash
 cd example/ios && pod install && cd ../..
@@ -91,6 +86,10 @@ A dedicated screen for testing the Global Privacy Platform (GPP) API:
 - Fetch full GPP data (applicable sections and field values)
 - Set consent values for specific GPP sections (e.g. `usnat`, `usfl`)
 - Monitor real-time `onGppSectionChange` stream events
+
+### Consent Updated Event
+
+After **Initialize SDK**, the home screen listens to the `Usercentrics.onConsentUpdated` stream and shows the last event it received (how many events so far, the time, how many consents the event carried and how many of them are accepted). The stream fires every time the SDK saves consent, so the card changes when you answer the banner (**Show First Layer**, **Show Second Layer**) and when you tap **Save Decisions (toggle all)**, which saves the decisions from code with `saveDecisions` (accepts every non-essential service, or denies them all if they are all accepted already).
 
 ---
 

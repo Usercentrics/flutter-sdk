@@ -1,6 +1,6 @@
 ---
 description: Version management rules - version must stay in sync across files
-globs: "pubspec.yaml,android/build.gradle,ios/usercentrics_sdk.podspec,CHANGELOG.md"
+globs: "pubspec.yaml,android/build.gradle,ios/usercentrics_sdk.podspec,ios/usercentrics_sdk/Package.swift,CHANGELOG.md"
 alwaysApply: false
 ---
 
@@ -8,12 +8,13 @@ alwaysApply: false
 
 ## Synced Version Files
 
-The SDK version **must** be identical across these 4 files:
+The SDK version **must** be identical across these 5 files:
 
 1. `pubspec.yaml` - `version: X.Y.Z`
 2. `android/build.gradle` - `def usercentrics_version = "X.Y.Z"`
-3. `ios/usercentrics_sdk.podspec` - `s.version = 'X.Y.Z'`
-4. `CHANGELOG.md` - new entry header `## X.Y.Z`
+3. `ios/usercentrics_sdk.podspec` - `s.version = 'X.Y.Z'` (kept only so an app without Swift Package Manager fails loudly; not an install path)
+4. `ios/usercentrics_sdk/Package.swift` - both `exact: "X.Y.Z"` pins (the native iOS SDK, installed with Swift Package Manager only)
+5. `CHANGELOG.md` - new entry header `## X.Y.Z`
 
 ## Release Process
 
@@ -23,6 +24,6 @@ The SDK version **must** be identical across these 4 files:
 
 ## Rules
 
-- When bumping version, **always** update all 4 files in the same commit
+- When bumping version, **always** update all 5 files in the same commit
 - Native SDK dependency version (`UsercentricsUI`) matches the plugin version
 - Never use `-SNAPSHOT` or other mutable version suffixes in release commits

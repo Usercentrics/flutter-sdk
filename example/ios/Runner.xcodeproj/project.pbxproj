@@ -18,6 +18,7 @@
 		5A6B7C8D2D1F4E9B00A1B2C3 /* SetAgeSignalBridgeTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6B7C8D2D1F4E9B00A1B2C2 /* SetAgeSignalBridgeTest.swift */; };
 		5A6B7C8D2D1F4E9B00A1B2C5 /* FakePublisherAgeSignalFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6B7C8D2D1F4E9B00A1B2C4 /* FakePublisherAgeSignalFactory.swift */; };
 		5A6B7C8D2D1F4E9B00A1B2C7 /* UsercentricsPluginTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6B7C8D2D1F4E9B00A1B2C6 /* UsercentricsPluginTest.swift */; };
+		5A6B7C8D2D1F4E9B00A1B2C9 /* ConsentUpdatedStreamHandlerTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A6B7C8D2D1F4E9B00A1B2C8 /* ConsentUpdatedStreamHandlerTest.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
@@ -76,6 +77,7 @@
 		5A6B7C8D2D1F4E9B00A1B2C2 /* SetAgeSignalBridgeTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetAgeSignalBridgeTest.swift; sourceTree = "<group>"; };
 		5A6B7C8D2D1F4E9B00A1B2C4 /* FakePublisherAgeSignalFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakePublisherAgeSignalFactory.swift; sourceTree = "<group>"; };
 		5A6B7C8D2D1F4E9B00A1B2C6 /* UsercentricsPluginTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsercentricsPluginTest.swift; sourceTree = "<group>"; };
+		5A6B7C8D2D1F4E9B00A1B2C8 /* ConsentUpdatedStreamHandlerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsentUpdatedStreamHandlerTest.swift; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		760C9E4CB26E7DAC6C729A22 /* Pods_Runner_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -236,6 +238,7 @@
 				3735A4C32A582C54001666E4 /* UsercentricsAnalyticsEventTypeSerializerTest.swift */,
 				34E8AE5A2B9B7375001242FE /* ClearUserSessionBridgeTest.swift */,
 				5A6B7C8D2D1F4E9B00A1B2C2 /* SetAgeSignalBridgeTest.swift */,
+				5A6B7C8D2D1F4E9B00A1B2C8 /* ConsentUpdatedStreamHandlerTest.swift */,
 			);
 			path = Bridge;
 			sourceTree = "<group>";
@@ -550,6 +553,7 @@
 				5A6B7C8D2D1F4E9B00A1B2C3 /* SetAgeSignalBridgeTest.swift in Sources */,
 				5A6B7C8D2D1F4E9B00A1B2C5 /* FakePublisherAgeSignalFactory.swift in Sources */,
 				5A6B7C8D2D1F4E9B00A1B2C7 /* UsercentricsPluginTest.swift in Sources */,
+				5A6B7C8D2D1F4E9B00A1B2C9 /* ConsentUpdatedStreamHandlerTest.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

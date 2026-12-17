@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:usercentrics_sdk/src/internal/bridge/bridge.dart';
+import 'package:usercentrics_sdk/src/internal/serializer/consent_serializer.dart';
 import 'package:usercentrics_sdk/src/internal/serializer/gpp_data_serializer.dart';
 import 'package:usercentrics_sdk/src/model/model.dart';
 import 'package:usercentrics_sdk/src/platform/usercentrics_platform.dart';
@@ -49,6 +50,8 @@ class MethodChannelUsercentrics extends UsercentricsPlatform {
   static const MethodChannel _channel = MethodChannel('usercentrics');
   static const EventChannel _gppSectionChangeEventChannel =
       EventChannel('usercentrics/onGppSectionChange');
+  static const EventChannel _consentUpdatedEventChannel =
+      EventChannel('usercentrics/onConsentUpdated');
   static const EventChannel _loginClickedEventChannel =
       EventChannel('usercentrics/onLoginClicked');
   static const EventChannel _subscribeClickedEventChannel =
@@ -418,6 +421,14 @@ class MethodChannelUsercentrics extends UsercentricsPlatform {
     return _gppSectionChangeEventChannel
         .receiveBroadcastStream()
         .map((event) => GppDataSerializer.deserializePayload(event));
+  }
+
+  @override
+  Stream<List<UsercentricsServiceConsent>> get onConsentUpdated {
+    return _consentUpdatedEventChannel.receiveBroadcastStream().map((event) =>
+        (event as List)
+            .map((consent) => ConsentSerializer.deserialize(consent))
+            .toList());
   }
 
   @override

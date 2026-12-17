@@ -45,7 +45,8 @@ class FakeUsercentricsPlatform extends UsercentricsPlatform {
       this.aBTestingVariantAnswer,
       this.acmDataAnswer,
       this.clearUserSessionAnswer,
-      this.setAgeSignalAnswer});
+      this.setAgeSignalAnswer,
+      this.onConsentUpdatedAnswer});
 
   final List<UsercentricsServiceConsent>? consentsAnswer;
   var consentsCount = 0;
@@ -414,6 +415,15 @@ class FakeUsercentricsPlatform extends UsercentricsPlatform {
   @override
   Stream<GppSectionChangePayload> get onGppSectionChange {
     return const Stream.empty();
+  }
+
+  final Stream<List<UsercentricsServiceConsent>>? onConsentUpdatedAnswer;
+  var onConsentUpdatedCount = 0;
+
+  @override
+  Stream<List<UsercentricsServiceConsent>> get onConsentUpdated {
+    onConsentUpdatedCount++;
+    return onConsentUpdatedAnswer ?? const Stream.empty();
   }
 
   Map<String, dynamic>? dpsMetadataAnswer;
